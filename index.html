@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORI CAFE | Digital Menu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --midnight-blue: #112B4A;
+            --gold: #C9A86A;
+            --light-gold: #EFE4D1;
+            --cream: #FAF7F2;
+            --white: #FFFFFF;
+            --black: #161616;
+            --grey: #6B6B6B;
+            --border: rgba(17, 43, 74, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* ---------------- BACKGROUND BLOBS ---------------- */
+
+        .bg-shape-1,
+        .bg-shape-2,
+        .bg-shape-3 {
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.08;
+        }
+
+        .bg-shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--gold);
+            top: -100px;
+            left: -100px;
+        }
+
+        .bg-shape-2 {
+            width: 350px;
+            height: 350px;
+            background: var(--midnight-blue);
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .bg-shape-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--gold);
+            top: 40%;
+            left: 50%;
+        }
+
+        /* ---------------- HEADER ---------------- */
+
+        header {
+            position: relative;
+            padding: 80px 20px 70px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .top-wave {
+            position: absolute;
+            width: 140%;
+            height: 230px;
+            background: var(--midnight-blue);
+            top: -160px;
+            left: -17%;
+            right: -10%;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: var(--white);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold);
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--midnight-blue);
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--grey);
+            letter-spacing: 2px;
+            font-size: 1rem;
+        }
+
+        .gold-line {
+            width: 120px;
+            height: 4px;
+            background: var(--gold);
+            margin: 25px auto 0;
+            border-radius: 20px;
+        }
+
+        /* ---------------- CONTAINER ---------------- */
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 20px 25px 100px;
+        }
+
+
+        /* ---------------- ACCORDION CATEGORY ---------------- */
+
+        .category {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        /* clickable header */
+
+        .category-header {
+            padding: 28px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            user-select: none;
+            position: relative;
+        }
+
+        .category-header:hover {
+            background: rgba(201, 168, 106, 0.08);
+        }
+
+        /* arrow */
+
+        .category-header::after {
+            content: "+";
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--gold);
+            transition: 0.3s ease;
+        }
+
+        /* active arrow */
+
+        .category.active .category-header::after {
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        /* COLLAPSIBLE CONTENT */
+
+        .category-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+            padding: 0 28px;
+        }
+
+        /* open state */
+
+        .category.active .category-content {
+            max-height: 5000px;
+            padding-bottom: 30px;
+        }
+
+        /* smoother spacing */
+
+        .featured-grid {
+            margin-top: 10px;
+        }
+
+        /* ---------------- CATEGORY ---------------- */
+
+        .category {
+            margin-top: 90px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .category-number {
+            width: 55px;
+            height: 55px;
+            background: var(--midnight-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .category-title {
+            font-size: 2.5rem;
+            color: var(--midnight-blue);
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ---------------- FEATURED CARDS ---------------- */
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 45px;
+        }
+
+        .featured-card {
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border);
+            transition: 0.4s ease;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .featured-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 40px rgba(17, 43, 74, 0.12);
+        }
+
+        .featured-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--light-gold), #f8f8f8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+
+
+        .blob {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(201, 168, 106, 0.2);
+            border-radius: 45% 55% 60% 40%;
+            z-index: 1;
+        }
+
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            z-index: 2;
+        }
+
+        .featured-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--light-gold), #f8f8f8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .featured-content {
+            padding: 28px;
+        }
+
+        .food-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+
+        .food-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            max-width: 70%;
+        }
+
+        .food-price {
+            color: var(--gold);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .amharic {
+            color: var(--grey);
+            font-size: 0.9rem;
+        }
+
+        /* ---------------- MENU LIST ---------------- */
+
+        .menu-list {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background: rgba(201, 168, 106, 0.08);
+            border-radius: 15px;
+            padding-left: 18px;
+        }
+
+        .menu-info {
+            max-width: 75%;
+        }
+
+        .menu-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .menu-amharic {
+            color: var(--grey);
+            font-size: 0.85rem;
+        }
+
+        .menu-price {
+            color: var(--midnight-blue);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* ---------------- FOOTER ---------------- */
+
+        footer {
+            margin-top: 100px;
+            background: var(--midnight-blue);
+            color: white;
+            padding: 70px 20px;
+            border-radius: 60px 60px 0 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        .footer-line {
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            margin: 25px auto;
+        }
+
+        /* ---------------- RESPONSIVE ---------------- */
+
+        @media(max-width:768px) {
+
+            header h1 {
+                font-size: 2.8rem;
+            }
+
+            .category-title {
+                font-size: 2rem;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                height: 220px;
+            }
+
+            .food-name {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bg-shape-1"></div>
+    <div class="bg-shape-2"></div>
+    <div class="bg-shape-3"></div>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="top-wave"></div>
+
+        <div class="logo">
+            ORI
+        </div>
+
+        <h1>ORI CAFE</h1>
+
+        <p>
+            Specialty Coffee • Elegant Dining • Addis Ababa
+        </p>
+
+        <div class="gold-line"></div>
+
+    </header>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- BREAKFAST -->
+
+        <section class="category">
+
+            <div class="category-header">
+                <div class="category-number">01</div>
+                <h2 class="category-title">All Day Breakfast</h2>
+            </div>
+            <div class="category-content">
+
+                <div class="featured-grid">
+
+                    <div class="featured-card">
+
+                        <div class="featured-image">
+                            <div class="blob"></div>
+                            <img src="images/eggs.jpg" alt="Scrambled Eggs">
+                        </div>
+
+                        <div class="featured-content">
+
+                            <div class="food-row">
+                                <span class="food-name">Scrambled Eggs</span>
+                                <span class="food-price">350 ETB</span>
+                            </div>
+
+                            <span class="amharic">
+                                እንቁላል ፍርፍር
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="featured-card">
+
+                        <div class="featured-image">
+                            <div class="blob"></div>
+                            <img src="images/toast.jpg" alt="Scrambled Eggs">
+                        </div>
+
+                        <div class="featured-content">
+
+                            <div class="food-row">
+                                <span class="food-name">French Toast</span>
+                                <span class="food-price">400 ETB</span>
+                            </div>
+
+                            <span class="amharic">
+                                ፍሬንች ቶስት
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="menu-list">
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Chechebesa Honey</div>
+                            <div class="menu-amharic">ጨጨብሳ በማር</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Ori Special Fetira</div>
+                            <div class="menu-amharic">ኦሪ ስፔሻል ፈቲራ</div>
+                        </div>
+                        <div class="menu-price">430 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Full Special</div>
+                            <div class="menu-amharic">ፉል ስፔሻል</div>
+                        </div>
+                        <div class="menu-price">420 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Fetira Normal With Honey</div>
+                            <div class="menu-amharic">ፈቲራ ኖርማል በማር</div>
+                        </div>
+                        <div class="menu-price">380 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Wafel Normal With Honey</div>
+                            <div class="menu-amharic">ዋፈል ኖርማል በማር</div>
+                        </div>
+                        <div class="menu-price">400 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Full Normal</div>
+                            <div class="menu-amharic">ፉል ኖርማል</div>
+                        </div>
+                        <div class="menu-price">380 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Chechebesa Butter</div>
+                            <div class="menu-amharic">ጨጨብሳ በቅቤ</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Egg With Meat</div>
+                            <div class="menu-amharic">እንቁላል በስጋ</div>
+                        </div>
+                        <div class="menu-price">400 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Boiled Eggs</div>
+                            <div class="menu-amharic">የተቀቀለ እንቁላል</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Egg Omelette</div>
+                            <div class="menu-amharic">እንቁላል አምሌት</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BURGERS -->
+
+        <section class="category">
+
+            <div class="category-header">
+                <div class="category-number">02</div>
+                <h2 class="category-title">Burgers & Sandwiches</h2>
+            </div>
+
+            <div class="category-content">
+                <div class="featured-grid">
+
+                    <div class="featured-card">
+
+                        <div class="featured-image">
+                            <div class="blob"></div>
+                            <img src="images/burger.jpg" alt="Burger">
+                        </div>
+
+                        <div class="featured-content">
+
+                            <div class="food-row">
+                                <span class="food-name">Ori Special Burger</span>
+                                <span class="food-price">700 ETB</span>
+                            </div>
+
+                            <span class="amharic">
+                                ኦሪ ስፔሻል በርገር
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="featured-card">
+
+                        <div class="featured-image">
+                            <div class="blob"></div>
+                            <img src="images/clubsandwich.jpg" alt="Club Sandwich">
+                        </div>
+
+                        <div class="featured-content">
+
+                            <div class="food-row">
+                                <span class="food-name">Club Sandwich</span>
+                                <span class="food-price">550 ETB</span>
+                            </div>
+
+                            <span class="amharic">
+                                ክለብ ሳንድዊች
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="menu-list">
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Chicken Wrap</div>
+                            <div class="menu-amharic">የዶሮ ራፕ</div>
+                        </div>
+                        <div class="menu-price">600 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Tuna Sandwich</div>
+                            <div class="menu-amharic">ቱና ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">550 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Avocado Wrap</div>
+                            <div class="menu-amharic">አቮካዶ ራፕ</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Normal Burger</div>
+                            <div class="menu-amharic">ኖርማል በርገር</div>
+                        </div>
+                        <div class="menu-price">550 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Ori Special Club Sandwich</div>
+                            <div class="menu-amharic">ኦሪ ስፔሻል ክለብ ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">650 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Beef Wrap</div>
+                            <div class="menu-amharic">የበሬ ስጋ ራፕ</div>
+                        </div>
+                        <div class="menu-price">700 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Cheese Burger</div>
+                            <div class="menu-amharic">ቺዝ በርገር</div>
+                        </div>
+                        <div class="menu-price">650 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Egg Sandwich</div>
+                            <div class="menu-amharic">እንቁላል ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Croissant Egg Sandwich</div>
+                            <div class="menu-amharic">ክሮስንት እንቁላል ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">550 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Croissant Cheese Sandwich</div>
+                            <div class="menu-amharic">ክሮስንት ቺዝ ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">450 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Avocado Sandwich</div>
+                            <div class="menu-amharic">አቮካዶ ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Vegetable Sandwich</div>
+                            <div class="menu-amharic">አትክልት ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Chicken Sandwich</div>
+                            <div class="menu-amharic">የዶሮ ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">600 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Beef Sandwich</div>
+                            <div class="menu-amharic">የበሬ ሳንድዊች</div>
+                        </div>
+                        <div class="menu-price">700 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Vegetable Wrap</div>
+                            <div class="menu-amharic">አትክልት ራፕ</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Tuna Wrap</div>
+                            <div class="menu-amharic">ቱና ራፕ</div>
+                        </div>
+                        <div class="menu-price">550 ETB</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- COFFEE -->
+
+        <section class="category">
+
+            <div class="category-header">
+                <div class="category-number">03</div>
+                <h2 class="category-title">Coffee & Specialty Drinks</h2>
+            </div>
+
+            <div class="category-content">
+
+                <div class="featured-grid">
+
+                    <div class="featured-card">
+
+                        <div class="featured-image">
+                            <div class="blob"></div>
+                            <img src="images/caramelmachiatto.jpg" alt="Caramel Macchiato">
+                        </div>
+
+                        <div class="featured-content">
+
+                            <div class="food-row">
+                                <span class="food-name">Caramel Macchiato</span>
+                                <span class="food-price">240 ETB</span>
+                            </div>
+
+                            <span class="amharic">
+                                ካራሜል ማኪያቶ
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="featured-card">
+
+                        <div class="featured-image">
+                            <div class="blob"></div>
+                            <img src="images/mochafrappe.jpg" alt="Mocha Frappe">
+                        </div>
+
+                        <div class="featured-content">
+
+                            <div class="food-row">
+                                <span class="food-name">Mocha Frappe</span>
+                                <span class="food-price">240 ETB</span>
+                            </div>
+
+                            <span class="amharic">
+                                ሞካ ፍራፔ
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="menu-list">
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Espresso</div>
+                            <div class="menu-amharic">ኤስፕሬሶ</div>
+                        </div>
+                        <div class="menu-price">120 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Cafe Latte</div>
+                            <div class="menu-amharic">ካፌ ላቴ</div>
+                        </div>
+                        <div class="menu-price">200 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Cappuccino</div>
+                            <div class="menu-amharic">ካፑቺኖ</div>
+                        </div>
+                        <div class="menu-price">245 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Macchiato</div>
+                            <div class="menu-amharic">ማኪያቶ</div>
+                        </div>
+                        <div class="menu-price">150 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Americano</div>
+                            <div class="menu-amharic">አሜሪካኖ</div>
+                        </div>
+                        <div class="menu-price">120 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Ice Coffee</div>
+                            <div class="menu-amharic">አይስ ኮፊ</div>
+                        </div>
+                        <div class="menu-price">200 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name"> Milk</div>
+                            <div class="menu-amharic">ወተት</div>
+                        </div>
+                        <div class="menu-price">150 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name"> Hot Chocholate</div>
+                            <div class="menu-amharic">ሆት ቸኮሌት</div>
+                        </div>
+                        <div class="menu-price">245 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name"> Caramel Latte</div>
+                            <div class="menu-amharic">ካራሜል ላቴ</div>
+                        </div>
+                        <div class="menu-price">240 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name"> Mocha Coffee</div>
+                            <div class="menu-amharic">ሞካ ኮፊ</div>
+                        </div>
+                        <div class="menu-price">240 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Caramel Frappe</div>
+                            <div class="menu-amharic">ካራሜል ፍራፔ</div>
+                        </div>
+                        <div class="menu-price">240 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Fasting Macchiato</div>
+                            <div class="menu-amharic">የጾም ማኪያቶ</div>
+                        </div>
+                        <div class="menu-price">245 ETB</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- JUICES -->
+
+        <section class="category">
+
+            <div class="category-header">
+                <div class="category-number">04</div>
+                <h2 class="category-title">Fresh Juices & Cold Drinks</h2>
+            </div>
+
+            <div class="category-content">
+
+                <div class="menu-list">
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Avocado Juice</div>
+                            <div class="menu-amharic">አቮካዶ ጁስ</div>
+                        </div>
+                        <div class="menu-price">300 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Mixed Juice</div>
+                            <div class="menu-amharic">ሚክስድ ጁስ</div>
+                        </div>
+                        <div class="menu-price">320 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Milk Shake</div>
+                            <div class="menu-amharic">ሚልክ ሼክ</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Ori Special Juice</div>
+                            <div class="menu-amharic">ኦሪ ስፔሻል ጁስ</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Mango Juice</div>
+                            <div class="menu-amharic">ማንጎ ጁስ</div>
+                        </div>
+                        <div class="menu-price">300 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Papaya Juice</div>
+                            <div class="menu-amharic">ፓፓያ ጁስ</div>
+                        </div>
+                        <div class="menu-price">300 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Pineapple Juice</div>
+                            <div class="menu-amharic">አናናስ ጁስ</div>
+                        </div>
+                        <div class="menu-price">300 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Smoothie With Chocolate</div>
+                            <div class="menu-amharic">ስሙዚ በቸኮሌት</div>
+                        </div>
+                        <div class="menu-price">350 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Bottle Water</div>
+                            <div class="menu-amharic">የታሸገ ውሃ</div>
+                        </div>
+                        <div class="menu-price">60 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Soft Drink Glass</div>
+                            <div class="menu-amharic">ለስላሳ</div>
+                        </div>
+                        <div class="menu-price">80 ETB</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BAKERY -->
+
+        <section class="category">
+
+            <div class="category-header">
+
+                <div class="category-number">05</div>
+                <h2 class="category-title">Bakery & Desserts</h2>
+            </div>
+
+            <div class="category-content">
+
+                <div class="menu-list">
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Cake</div>
+                            <div class="menu-amharic">ኬክ</div>
+                        </div>
+                        <div class="menu-price">180 ETB</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-info">
+                            <div class="menu-name">Cookies</div>
+                            <div class="menu-amharic">ኩኪስ</div>
+                        </div>
+                        <div class="menu-price">600 ETB</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>ORI CAFE</h2>
+
+        <div class="footer-line"></div>
+
+        <p>
+            Addis Ababa, Ethiopia
+        </p>
+
+        <p style="margin-top:10px;">
+            Elegant Coffee • Beautiful Moments • Great Food
+        </p>
+
+    </footer>
+
+    <script>
+
+        const categories = document.querySelectorAll(".category");
+
+        categories.forEach(category => {
+
+            const header = category.querySelector(".category-header");
+
+            header.addEventListener("click", () => {
+
+                // close others
+                categories.forEach(item => {
+                    if (item !== category) {
+                        item.classList.remove("active");
+                    }
+                });
+
+                // toggle current
+                category.classList.toggle("active");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
